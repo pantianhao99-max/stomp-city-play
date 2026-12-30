@@ -91,6 +91,34 @@ body.route #share{display:none}
  #localMap{width:58%;left:42%}body.local #target{left:71%}#towns{width:38%;left:2%;z-index:4}
  #online{left:auto;right:20px;top:16px}
 }
+#course{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e5f1e6;border-radius:15px;padding:4px;margin:6px 0 0}
+#course button{border:1.5px solid #22374c;border-radius:11px;background:#fffdf5;box-shadow:0 2px #23374b;font-size:14px;min-width:24%;height:36px}
+#course span{display:flex;align-items:center;gap:8px;font-size:15px;font-variant-numeric:tabular-nums}
+#course svg{fill:#ff7540;stroke-width:2;transition:transform .18s}
+#options:empty{display:none}
+body:not(.local) #resume{background:#d8f4e8;color:#145a4d;padding:7px 11px;border-radius:13px}
+body:not(.local) #offline{text-decoration:underline;text-underline-offset:3px}
+body:not(.local) #sub{gap:4px}
+body.route #sub,body.route #shuffle{display:none}
+body:not(.local) #sub button{font-size:clamp(11px,3.35vw,14px)}
+body:not(.local) .pin img{object-position:center 45%;transform:rotate(45deg) scale(1.56);clip-path:circle(32%)}
+@media(orientation:portrait){
+ body:has(#plans:not([hidden]) #course:not([hidden])):not(.route) {--map:clamp(290px,100dvh - 361px,58dvh)}
+ body:not(.local):has(#course:not([hidden])) aside{padding-top:11px}
+ body:not(.local):has(#course:not([hidden])) #chosen{padding:7px 0}
+ body:not(.local) #status{padding:7px 0;min-height:30px}
+ body:not(.local) #options button{padding:6px 2px}
+ body:not(.local) #options small{font-size:11px}
+ body:not(.local) #sub{margin-top:12px}
+}
+@media(max-height:730px) and (orientation:portrait){
+ body:not(.local) #label{display:none}
+ body:not(.local) #course button{height:32px}
+ body:not(.local) #plans .note{margin-bottom:5px;font-size:12px}
+ body:not(.local) #options small{font-size:10px}
+ body:not(.local) #sub{margin-top:9px}
+ body:not(.local) #options button{padding:4px 1px}
+}
 
 
 
