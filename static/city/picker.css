@@ -123,3 +123,9 @@ body:not(.local) .pin img{object-position:center 45%;transform:rotate(45deg) sca
 
 
 
+
+#localMap{cursor:crosshair}
+#sub #resume{background:#d8f4e8;color:#145a4d;padding:8px 14px;border-radius:14px;max-width:58%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body.local #enter{width:100%}
+
+@media(orientation:portrait) and (min-height:670px){body.local{--map:calc(100dvh - 308px)}}
