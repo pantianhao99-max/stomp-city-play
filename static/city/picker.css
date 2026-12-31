@@ -129,3 +129,7 @@ body:not(.local) .pin img{object-position:center 45%;transform:rotate(45deg) sca
 body.local #enter{width:100%}
 
 @media(orientation:portrait) and (min-height:670px){body.local{--map:calc(100dvh - 308px)}}
+
+#history,#mapTools button,#target .pin,#online,#share,#search,#enter{outline:2px solid #18233b;outline-offset:-1px;box-shadow:0 3px 0 #172540,0 0 0 2px #fff9df}
+#enter:active{transform:translateY(2px)}
+#target #label{border:2px solid #18233b}
