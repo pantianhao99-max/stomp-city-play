@@ -13,7 +13,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ef4b27;outline-offset:3p
 button:disabled{cursor:default}
 svg{height:19px;width:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.3;flex-shrink:0}
 header{position:absolute;top:var(--pad);left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;pointer-events:none}
-header button,#clearRoute{pointer-events:auto;background:var(--ink);color:#fff;border:2px solid #fffcee;border-radius:30px;height:42px;padding:0 14px;box-shadow:0 3px 0 #20193940}
+header button{pointer-events:auto;background:var(--ink);color:#fff;border:2px solid #fffcee;border-radius:30px;height:42px;padding:0 14px;box-shadow:0 3px 0 #20193940}
 #history{margin-left:auto}
 #history svg{color:var(--sun);transform:rotate(-15deg)}
 
@@ -33,7 +33,10 @@ aside{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:colu
 #pick{max-width:100%;gap:8px}
 #placeName{font-size:21px;font-weight:900;letter-spacing:.2px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .home #pick{padding:8px 14px;background:var(--ink);border-radius:28px;box-shadow:0 0 0 2px #fffde5,0 4px 0 #21183c55}
-.home #placeName{font-size:16px}
+.home #pick strong{font-size:16px}
+#lastPlace,.home.returning #placeName{display:none}
+.home.returning #lastPlace{display:block;overflow:hidden;text-overflow:ellipsis}
+.home.returning #lastPlace:before{content:'上次';color:var(--sun);font-size:12px;margin-right:7px}
 #pick>svg{color:#ff7038;stroke-width:2.7}
 .home #pick>svg{color:var(--sun)}
 #pick span{display:flex;align-items:center;font-size:12px;border-left:1px solid #fff6;padding-left:10px;margin-left:4px;color:var(--mint);line-height:1}
@@ -54,8 +57,6 @@ aside{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:colu
 #sub{display:flex;width:100%;justify-content:center;align-items:center;gap:26px;min-height:36px}
 #sub button{height:38px;font-size:14px}
 #sub svg{width:17px;height:17px}
-#resume{min-width:0}
-#resume span{text-overflow:ellipsis;overflow:hidden}
 .home #sub{color:#fff9e5}
 .home #sub svg{color:var(--mint)}
 #status{font-size:13px;color:#445373}
@@ -123,7 +124,7 @@ aside{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:colu
 #atlas,#cover,#localMap{position:absolute;inset:0 0 auto;height:var(--map);width:100%}
 #localMap{cursor:crosshair}
 #cover{display:grid;place-items:center;pointer-events:none;background:radial-gradient(#7bd5ea 1px,transparent 1.5px) 0 0/14px 14px,#b0e7f1}
-#waiting{border-radius:18px;padding:10px 16px;background:var(--ink);color:white;font-size:13px;text-align:center;max-width:85%}
+#waiting{text-align:center;white-space:nowrap}
 #search,#towns{position:absolute;top:calc(var(--pad) + 54px);left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:8px;background:#fffef8;border:2px solid var(--ink);border-radius:17px;padding:5px;box-shadow:0 3px #241f4540;z-index:3}
 #search{padding-left:14px}
 #search input{flex:1;width:0;min-width:0;height:34px;outline:none;font-size:16px;user-select:text}
@@ -139,46 +140,61 @@ aside{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:colu
 .pin{width:52px;height:52px;position:absolute;bottom:9px;left:-26px;border-radius:50% 50% 50% 18%;transform:rotate(-45deg);background:#fffae8;border:3px solid var(--ink);box-shadow:-2px 3px var(--ink),0 0 0 2px #fff9df;padding:3px}
 .pin img{width:100%;height:100%;object-fit:contain;transform:rotate(45deg) scale(1.23)}
 #target i{position:absolute;top:-3px;left:-5px;width:11px;height:8px;border-radius:50%;background:#fa6320;box-shadow:0 0 0 4px #ffffffca}
-#mapTools,#clearRoute,#online,#share{position:absolute;top:calc(var(--map) - 75px);left:var(--edge)}
+#mapTools,#online,#share{position:absolute;top:calc(var(--map) - 75px);left:var(--edge)}
 #mapTools{display:flex;right:var(--edge);gap:7px;pointer-events:none}
 #mapTools button,#online,#share{pointer-events:auto;background:var(--cream);border:2px solid var(--ink);padding:8px 11px;box-shadow:0 2px var(--ink);border-radius:20px;font-size:13px}
 #mapTools button.active{background:var(--sun)}
+body:not(.globe) #heat,.globe #targetBtn,.globe #sub,.route #fallback,
+body:not(.home):has(#cover:not([hidden])) #mapTools,
+body:not(.home):has(#cover:not([hidden]) #fallback:not([hidden])) #sub{display:none}
+.globe #mapTools:has(#heat[hidden]){display:none}
+.globe #mapTools{background:var(--cream);border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:25px;padding:3px;gap:2px;width:fit-content}
+.globe #mapTools button{padding:6px 15px;box-shadow:none;border:none}
+#mapTools button,#online,#share{min-height:42px}
+.globe #mapTools button{min-height:36px}
+body:not(.home) #shuffle{background:#a0f2dc}
+body:not(.home) #pick>svg{width:22px;height:22px}
+.local #status,.route #status{font-size:12px}
+.route #chosen,.globe #chosen,.local #chosen{display:flex;align-items:center;gap:10px}
+.route #pick,.local #pick,.globe #pick{min-width:0}
+:is(.route,.globe,.local) #coordinates:not(:empty){margin:0 0 0 auto;font-weight:750;flex:none;font-size:11px;white-space:nowrap}
+@media(max-width:350px){.globe #chosen{gap:0}.globe #placeName{font-size:16px}}
 #mapTools #targetBtn{margin-left:auto;border-radius:50%;padding:9px}
 #share{left:auto;right:var(--edge)}
-#clearRoute{left:50%;translate:-50% 0}
 .credit{position:absolute;top:calc(var(--map) - 25px);right:4px;background:#fffdf1e8;color:#354a60;font-size:9px;padding:2px 6px;border-radius:5px;max-width:98%}
 .credit a{color:inherit}
 body:not(.home) aside{top:calc(var(--map) - 5px);background:var(--cream);border:3px solid var(--ink);margin:0 -3px -3px;border-radius:26px 26px 0 0;overflow:auto;scrollbar-width:none;box-shadow:0 -4px 14px #20193925;justify-content:safe center}
 aside>*{flex-shrink:0}
 body:not(.home) #pick span{display:none}
 #coordinates{color:#5b6374;display:block;font-size:12px;font-variant-numeric:tabular-nums;margin:3px 0 0 27px}
-#coordinates:empty,#sub:has(#resume[hidden]):has(#offline[hidden]){display:none}
+#coordinates:empty{display:none}
 #suggestions,#quick{display:flex;align-items:center;gap:8px}
 #regionLabel{font-size:12px;color:#666579;flex:none}
 #quick{overflow:auto;scrollbar-width:none;flex:1}
 #quick button{flex:1;border-radius:12px;background:#f1ecdd;padding:9px 8px;font-size:13px}
 #quick button.active{color:var(--ink);background:var(--mint)}
 .local #target{top:calc(var(--map)*.55)}
-.local #mapTools,.local #search,.local #suggestions,.local #offline,.local #atlas,.local:has(#resume[hidden]) #sub,
+.local #mapTools,.local #search,.local #suggestions,.local #sub,.local #atlas,
 .route #target,.route #share,.route #online,.route #mapTools,.route #search,.route #sub,.route #shuffle,.route #suggestions,.route #towns,
 .globe #target,.globe #suggestions,.globe #shuffle,#mapView:has(#cover:not([hidden])) #target{display:none}
 @media(orientation:portrait){
  body:not(.home) aside{gap:10px;padding-top:14px}
  body:not(.home) #actions button{height:56px}
- body.local,body.globe{--map:calc(100dvh - 205px - var(--safe))}
+ body.local,body.globe{--map:calc(100dvh - 164px - var(--safe))}
  body.route{--map:calc(100dvh - 171px - var(--safe))}
 }
 @media(orientation:portrait) and (max-height:700px){
  :root{--pad:max(10px,env(safe-area-inset-top));--map:max(290px,100dvh - 212px - var(--safe))}
  #search,#towns{top:calc(var(--pad) + 47px)}
  body:not(.home) aside{gap:6px;padding-top:9px}
+ body.local,body.globe,body.route{--map:calc(100dvh - 148px - var(--safe))}
  body:not(.home) #actions button{height:51px}
  body:not(.home) #sub{min-height:32px}
  #placeName{font-size:18px}
  #quick{gap:5px}
  #quick button{padding-inline:6px}
  #search input::placeholder{font-size:12px}
- .pin{scale:.8;transform-origin:bottom}
+ .pin{width:44px;height:44px;left:-22px}
 }
 @media(orientation:landscape){
  :root{--map:100dvh;--side:min(38vw,400px);--edge:22px}
@@ -187,14 +203,13 @@ body:not(.home) #pick span{display:none}
  #mapTools{right:var(--edge);left:auto;top:var(--pad)}
  #share{top:var(--pad)}
  #online{top:var(--pad);right:calc(var(--edge) + 136px);left:auto}
- #clearRoute{left:68%;top:var(--pad)}
  .credit{top:auto;bottom:5px}
  .local #target{left:68%}
 }
 @media(orientation:landscape) and (max-height:580px){
  :root{--edge:12px;--pad:10px;--side:42%}
  #atlas,#localMap,#cover{left:42%;width:58%}
- #target,.local #target,#clearRoute{left:71%}
+ #target,.local #target{left:71%}
  #mapTools{top:auto;bottom:35px;left:44%;right:2%}
  .credit{max-width:56%}
  body:not(.home) header,#search,#towns{width:calc(var(--side) - 24px);z-index:4}
@@ -210,11 +225,13 @@ body:not(.home) #pick span{display:none}
 button:focus-visible,input:focus-visible{outline:3px solid #ff9132;outline-offset:3px}
 .home #pick{min-height:44px}
 #sub button{min-height:42px}
-#sub #resume{color:var(--ink);background:var(--mint);padding:0 12px;border-radius:13px;max-width:64%;box-shadow:0 3px 0 #328d86}
-#sub #resume span{overflow:hidden;text-overflow:ellipsis}
-#sub #resume svg{color:var(--ink)}
-body:not(.home) #sub{gap:12px}
-#quick button{min-height:38px;min-width:52px}
+body:not(.home) #sub{color:#55486a}
+#quick button{min-height:38px;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:365px),(max-height:500px) and (orientation:landscape){
+ #quick{gap:4px}
+ #quick button{padding-inline:3px;font-size:12px}
+ #suggestions{gap:5px}
+}
 #towns button{min-height:38px}
 #towns button.active{box-shadow:inset 0 -3px #f5a51a}
 #status:not(:empty){font-weight:650}
@@ -224,5 +241,5 @@ body:not(.home) #sub{gap:12px}
 .mapState #waiting{color:var(--ink);background:none;font-size:16px;padding:0}
 #fallback{position:relative;pointer-events:auto;padding:0 20px;min-height:46px;border-radius:14px;background:var(--sun);border:2px solid var(--ink);box-shadow:0 3px var(--ink)}
 @media(max-width:366px){#sub{gap:10px}#sub button{font-size:12px}#actions{gap:8px}#enter{gap:6px}}
-@media(max-height:500px) and (orientation:landscape){#sub button,#towns button,#quick button{min-height:32px}.mapState{margin-left:var(--side)}}
+@media(max-height:500px) and (orientation:landscape){#sub button,#towns button,#quick button{min-height:32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
