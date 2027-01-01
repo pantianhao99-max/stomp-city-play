@@ -136,8 +136,8 @@ aside{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:colu
 #hits button{display:block;width:100%;text-align:left;padding:12px 3px;font-size:14px;font-weight:600;white-space:normal}
 #hits button+button{border-top:1px solid #16233922}
 #target{position:absolute;left:50%;top:calc(var(--map)/2);width:0;height:0;pointer-events:none}
-.pin{width:52px;height:52px;position:absolute;bottom:9px;left:-26px;border-radius:50% 50% 50% 18%;transform:rotate(-45deg);background:var(--sun);border:3px solid var(--ink);box-shadow:-2px 3px var(--ink),0 0 0 2px #fff9df;padding:3px}
-.pin img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transform:rotate(45deg) scale(1.56);clip-path:circle(32%)}
+.pin{width:52px;height:52px;position:absolute;bottom:9px;left:-26px;border-radius:50% 50% 50% 18%;transform:rotate(-45deg);background:#fffae8;border:3px solid var(--ink);box-shadow:-2px 3px var(--ink),0 0 0 2px #fff9df;padding:3px}
+.pin img{width:100%;height:100%;object-fit:contain;transform:rotate(45deg) scale(1.23)}
 #target i{position:absolute;top:-3px;left:-5px;width:11px;height:8px;border-radius:50%;background:#fa6320;box-shadow:0 0 0 4px #ffffffca}
 #mapTools,#clearRoute,#online,#share{position:absolute;top:calc(var(--map) - 75px);left:var(--edge)}
 #mapTools{display:flex;right:var(--edge);gap:7px;pointer-events:none}
@@ -218,6 +218,8 @@ body:not(.home) #sub{gap:12px}
 #towns button{min-height:38px}
 #towns button.active{box-shadow:inset 0 -3px #f5a51a}
 #status:not(:empty){font-weight:650}
+.mapState img{width:110px;filter:drop-shadow(0 4px 0 #35699140)}
+@media(max-height:700px),(orientation:landscape){.mapState img{display:none}}
 .mapState{display:grid;justify-items:center;gap:12px}
 .mapState #waiting{color:var(--ink);background:none;font-size:16px;padding:0}
 #fallback{position:relative;pointer-events:auto;padding:0 20px;min-height:46px;border-radius:14px;background:var(--sun);border:2px solid var(--ink);box-shadow:0 3px var(--ink)}
